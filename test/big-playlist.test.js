@@ -231,7 +231,9 @@ describe('the body is never buffered whole', () => {
     expect(code).not.toContain('res.text()');
     // Straight from the wire to a file. It cannot go to the parser directly any
     // more: whether it is wanted at all is only knowable once it is all hashed.
-    expect(code).toContain('spillToDisk(res.body');
+    // The body is `res.body` normally, but a blocked Xtream line (0.29.0) builds
+    // it from the API, so the spill reads a `body` local rather than `res.body`.
+    expect(code).toContain('spillToDisk(body');
     expect(code).toContain('hash.update(chunk)');
   });
 
